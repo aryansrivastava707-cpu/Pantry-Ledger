@@ -1,99 +1,139 @@
 <div align="center">
 
-# 🥫 PantryLedger
+# PantryLedger
 
-### Pantry Inventory, Expiry & Shopping List Manager
+### Pantry Inventory & Shopping List Manager
 
-Know what you have, what is expiring, and what needs to be restocked.
+**PantryLedger** is a lightweight pantry inventory web application built with Python, Flask, and SQLite. It helps users record pantry items, quantities, categories, expiry dates, and low-stock thresholds, then provides low-stock suggestions and a separate manual shopping list.
 
-![Status](https://img.shields.io/badge/Status-Implemented-brightgreen?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-black?style=for-the-badge&logo=flask&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.x-black?style=for-the-badge&logo=flask&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
 </div>
 
 ---
 
-## 📌 Overview
+## Features
 
-**PantryLedger** is a Flask + SQLite household inventory app for tracking pantry items, quantities, expiry dates, low-stock levels, and shopping needs. Its intended workflow is simple: record what is on the shelf, monitor expiry dates, and prepare a shopping list before essentials run out.
+- Add pantry items with a name, category, quantity, unit, optional expiry date, and low-stock threshold.
+- View inventory ordered to show low-stock items first, followed by expiry date and item name.
+- Record consumption by reducing an item's quantity; requests cannot consume more than the available stock.
+- Generate low-stock restock suggestions from the configured threshold.
+- Add items to a manual shopping list and toggle their bought status.
+- Delete pantry items that are no longer needed.
 
-> **Current status:** Implemented with inventory CRUD, stock consumption, low-stock restock suggestions, and a manual shopping list.
+## How It Works
 
-## ✨ Features
+1. Add pantry items and enter their quantities, units, and optional expiry dates.
+2. Set a low-stock threshold for each item.
+3. Record usage with the **Use 1** action to reduce the available quantity.
+4. Review automatically generated low-stock suggestions.
+5. Add other needed products to the manual shopping list and mark them as bought.
 
-- ➕ Add, update, and remove pantry items
-- 📦 Track quantity and measurement units
-- 📅 Record purchase and expiry dates
-- ⏰ Highlight items nearing expiry
-- 🚨 Configure low-stock thresholds
-- 🧾 Log consumption and update inventory
-- 🛒 Generate a shopping list from low-stock items
+## Tech Stack
 
-## 🛠️ Tech Stack
-
-| Technology | Intended use |
+| Technology | Purpose |
 |---|---|
-| Python 3.10+ | Core programming language |
-| Flask | Web application |
-| SQLite | Local data storage |
-| HTML, CSS, JavaScript | User interface |
-| pytest | Automated testing |
+| Python | Backend application logic |
+| Flask | Web framework and HTTP routes |
+| SQLite | Local relational database |
+| HTML | Page structure |
+| CSS | Application styling |
+| JavaScript | Browser-side interactions and API requests |
+| pytest | Automated tests |
 
-## 🧱 Data Model
+## Getting Started
 
-Each pantry item is expected to include:
-- Item name and category
-- Quantity and measurement unit
-- Optional purchase and expiry dates
-- Low-stock threshold
+### Prerequisites
 
-Consumption records should capture the item, quantity used, and timestamp so inventory changes can be tracked.
+- Python 3.10 or newer
+- pip
 
-## 🗺️ Roadmap
-
-- [ ] Set up Flask application and SQLite schema
-- [ ] Implement pantry item management
-- [ ] Add expiry-date and low-stock views
-- [ ] Build consumption history
-- [x] Generate low-stock suggestions and manage shopping list
-- [ ] Add tests, sample data, and screenshots
-
-## 🚀 Getting Started
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/kalashsri18-crypto/PantryLedger.git
-cd PantryLedger
+git clone https://github.com/aryansrivastava707-cpu/Pantry-Ledger.git
+cd Pantry-Ledger
+```
+
+### 2. Create a virtual environment
+
+**Windows PowerShell**
+```powershell
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 4. Start the application
+
+```bash
 python app.py
 ```
 
-Open http://127.0.0.1:5000. Run tests with `pytest -q`.
+Open **http://127.0.0.1:5000** in your browser.
 
-## 📁 Project Structure
+The application initializes its SQLite database automatically. The database filename can be changed with the `DATABASE` environment variable.
 
-```text
-.
-├── app.py
-├── requirements.txt
-├── templates/
-├── static/
-├── tests/
-├── .gitignore
-├── LICENSE
-└── README.md
+## API Reference
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/` | Render the pantry inventory application. |
+| `GET` | `/api/items` | List pantry items. |
+| `POST` | `/api/items` | Create an item with name, category, quantity, unit, expiry date, and low-stock threshold. |
+| `PATCH` | `/api/items/<item_id>/consume` | Reduce stock by the supplied positive quantity. |
+| `DELETE` | `/api/items/<item_id>` | Delete a pantry item. |
+| `GET` | `/api/shopping` | Return low-stock suggestions and manual shopping-list entries. |
+| `POST` | `/api/shopping` | Add an item to the manual shopping list. |
+| `PATCH` | `/api/shopping/<item_id>` | Toggle the manual shopping item's bought status. |
+
+## Run Tests
+
+```bash
+pytest -q
 ```
 
-## 👨‍💻 Author
+## Project Structure
 
-**Kalash Srivastava**  
-[GitHub](https://github.com/kalashsri18-crypto) · [LinkedIn](https://www.linkedin.com/in/kalash-srivastava-b6592a3b3) · [Email](mailto:kalashsri18@gmail.com)
+```text
+PantryLedger/
+├── app.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+├── static/
+│   └── style.css
+├── templates/
+│   └── index.html
+└── tests/
+    └── test_app.py
+```
+
+## Current Scope & Limitations
+
+The current implementation supports creating and deleting pantry items, recording consumption, low-stock suggestions, and a manual shopping list. Although expiry dates are stored and displayed, automated expiry alerts are not implemented. Editing pantry items, purchase/consumption history, accounts, and cloud synchronization are also outside the current implementation.
+
+## Author
+
+**Aryan Srivastava**
+
+- GitHub: [@aryansrivastava707-cpu](https://github.com/aryansrivastava707-cpu)
+- Portfolio: [aryansrivastava-portfolio-dev.netlify.app](https://aryansrivastava-portfolio-dev.netlify.app)
+- LinkedIn: [Aryan Srivastava](https://www.linkedin.com/in/aryan-srivastava-4a2467442)
 
 ---
 
-<div align="center">
-  Documentation and project direction by Kalash
-</div>
